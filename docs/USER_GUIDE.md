@@ -377,7 +377,7 @@ they stay readable over the image when the 3D view is zoomed. Script: `opaque3d 
 **Settings → Appearance → Colourful appearance** (off by default; also in 🎨 Appearance and styles → *Colours*) gives
 choices that mean different things their own colours, the same everywhere: **green** = fast / light, **blue** =
 balanced, **violet** = best quality (slowest), **amber** = fastest but not accurate. It is used for the 3D quality
-presets (Low / Balanced / High), the nnU-Net speeds (Ultra fast / Fast / Balanced / Accurate, also in *Segment a
+presets (Low / Balanced / High), the nnU-Net speeds (Ultra fast / Fast / Balanced / Balanced (5 folds) / Accurate, also in *Segment a
 database*) and the nnInteractive speeds. Two equal ways of doing something get **teal** and **rose**: the panels'
 **◫ push** / **▣ over** button. The chosen preset is filled with its colour; the others show it in their text and
 outline. Off: the usual accent colour (the push / over button is then neutral in both states, as it is a choice, not
@@ -464,12 +464,17 @@ panel back** / **⇤ Put the list back** (or close the window). In a popped-out 
 show it in the active view (dragging onto the views works only inside the main window). ORCA-MI always starts with
 everything in the main window. Script: `panelout right|left[|0]`.
 
+**Fold the tool panel by hand.** With the tool panel pinned, click the tab that is already open (on the column of
+tabs at the right edge): the panel folds to that column of tabs and the images get the room. Click any tab to open the
+panel again at that tab, at the width it had.
+
 **Auto-hide.** The image list and the tool panel can each hide themselves (off by default, set separately for
 left and right). The quickest way is the **pin** at the top of each panel (next to *Pop out*): pinned (highlighted) =
 the panel stays; click it to unpin = auto-hide. The same choices are in Settings → Appearance and on a right-click on
 the panel buttons at the right end of the toolbar. A hidden panel leaves a thin strip with a large arrow (› on the
 left, ‹ on the right) on its edge: move the mouse onto it and the panel slides open; it stays open while the mouse is
-inside it (or a menu opened from it is open) and slides away 1.5 s after the mouse leaves. By default the images make
+inside it (or a menu opened from it is open, or the mouse is on a window opened from it such as 🧭 Find a model
+with its basket) and slides away 1.5 s after the mouse leaves. By default the images make
 room for the panel; the button next to the pin switches between **◫ push** and **▣ over** (slide over the images,
 so the views keep their size); the same choice is the *slide over the images* tick next to the auto-hide tick. A panel or tab in its own window is never auto-hidden. The panels slide in and out
 more slowly with *Animations* set to *Fancy* (Settings → Appearance) than with *Subtle*.
@@ -1772,8 +1777,10 @@ The CT dose batch also gives, for every scan: its DICOM tags (protocol, study de
 weight, height …), the **arm position**, the **NCICT phantom and scan range** and, when the study folder also holds a
 PET or SPECT series, the **injected activity × the ICRP 128 adult coefficient** (mSv/MBq) and the total effective dose.
 
-- **Organ models:** 2 mm (LowDose-fivesets-LR) or 3, 4, 5, 6 mm (lowdose-fivesets-ULR, faster). One fold, step 0.5, no
-  mirroring.
+- **Model spacing:** 2 mm (LowDose-fivesets-LR + the TotalSegmentator vertebrae model) or 3, 4, 5, 6 mm
+  (lowdose-fivesets-ULR `uldct_set_1…5_<mm>mm` + `vertebrae_<mm>mm`, faster). The coarse vertebrae model is looked for
+  in the organ-model folder, next to the chosen vertebrae folder, or in the AI tab (a model named `vertebrae_<mm>mm`);
+  not found: the 2 mm one. Its map is saved as `<name>--VerSeg<mm>mm--yzdnn.nii.gz`. One fold, step 0.5, no mirroring.
 - **Group by:** any columns of the CSV (e.g. `protocol, arm_position, model`). At the end ORCA-MI writes
   `<csv>_DRL_summary.csv`: number of scans, median, first and third quartile per group. **The third quartile is the
   DRL.** *Σ Recompute the DRL summary* regroups the whole CSV.
@@ -1781,6 +1788,8 @@ PET or SPECT series, the **injected activity × the ICRP 128 adult coefficient**
   update) and writes `<csv>_ncict_input.csv` in NCICT's batch format. The phantom is the one of the patient's sex
   closest in height and weight, and the scan start / end come from the scan range. Load the file in NCICT to compute
   the organ doses. **NCICT is not part of ORCA-MI: every user needs their own NCICT licence.**
+- **Bed contour (0.2.1):** Segment tab / right-click → Create body contour → *Create the bed contour* (CT only, with *Remove the CT
+  table*): the table becomes its own label 2 "CT table" in the body contour.
 - **ICRP 128:** the table of coefficients is the file `icrp128_adult.csv` in the ORCA-MI settings folder
   (*📄 ICRP 128 coefficients*). Check the values against ICRP Publication 128 and add your own radiopharmaceuticals.
 
@@ -1965,7 +1974,9 @@ up to 9 follow-ups (**➕ Add follow-up**; ✖ next to a follow-up removes it).
   *vertebrae map* **🧠 Create** makes the map right there (CT: the 5 low-dose CT organ models; PET: tracer FDG = the
   3 FDG PET organ models, the same 22 organs; vertebrae: the TotalSegmentator vertebrae model on the CT —
   **⬇ Download vertebrae model** shows its licence and downloads it). *Find lesions* also makes any missing map first
-  and matches the lesions when the maps are ready.
+  and matches the lesions when the maps are ready. **Model spacing** (2–6 mm, default 4 mm) chooses the CT models:
+  3–6 mm models (`uldct_set_1…5_<mm>mm`, `vertebrae_<mm>mm`) are much faster and enough to place lesions; when the
+  models of that spacing are not on this PC, the 2 mm ones are used.
 * The report and the CSV have a **matching** table: for each lesion and pair of time points its organ / vertebra,
   how its centre was carried to the next time point, the lesion it was linked to, the distance and the reason
   (e.g. *B2, baseline: it lies in the Liver: its centre was placed at the same relative position inside the Liver box
@@ -2088,11 +2099,32 @@ Script: `report lesions|stats|compare|segcompare|folder=<dir>|name=<name>|csv=1|
 
 ## 6. AI: segmentation, enhancement, training
 
+> **0.2.1 — three tabs.** **Segment**: drawing by hand and analytical tools (brush, threshold, region growing, body contour,
+> morphology, statistics). **🤖 AI segment**: 🎯 nnInteractive (clicks, boxes, scribbles) and the 🤖 nnU-Net models (automatic).
+> **✨ AI image enhancement**: the image-to-image models (enhancement, denoising, synthesis). Script: `tab aiseg`, `tab ai`.
+> The AI segment tab starts with a switch, **🤖 nnU-Net models | 🎯 nnInteractive**: each shows its own tools in full (the model
+> list first, always open; or the nnInteractive tools). Choosing an nnInteractive tool or a menu entry switches it; the last
+> choice is kept. Script: `tab nnunet`, `tab nninteractive`. In both AI tabs the chosen engine and speed are marked **✔** and
+> filled in their colour; the other choices are pale.
+>
+> **0.2.1 — nnU-Net engines.** AI segment → Run → **Engine**: ⚡ **Fast (PyTorch)** (default: every nnU-Net step on the GPU, about 6× faster
+> than nnU-Net's own predictor, the same labels; falls back to nnU-Net for region-based, cascade and 2D models), 🚀 **TensorRT (Rust)**
+> (no Python while running; needs the TensorRT runtime, about 3 GB, fetched once with *⬇ Get the TensorRT runtime*; the first run of each
+> model exports it to ONNX and builds its engine, 1–3 min, kept for later runs; NVIDIA GPUs) and **nnU-Net (standard)**. The speed
+> presets (folds, step, mirroring, body crop) apply to every engine. On a PC without a GPU use Fast.
+> Image-to-image models have the same choice (AI image enhancement → Run → Engine): 🚀 TensorRT (Rust, fp32), ⚡ Fast
+> (PyTorch, the model's MONAI transforms on the GPU) and Standard; the output is the same image (within 0.3 %).
+
 > **0.2.0:** the nnU-Net speed (Ultra fast, Fast, Balanced, Accurate) is also in the **Run** section, so the
 > Configuration section can stay closed. On a GPU, the result is resized to the image on the GPU (the same labels as
 > nnU-Net's own export, about three times faster for a batch). In *🧭 Find a model*, **⬇ download** downloads the model
 > at once, and the basket offers *⬇ Download the missing models*. Segmentations of known models (uldct sets 1–5 at
 > 2–6 mm, the combined organ map, the FDG organ sets, the vertebrae map) get their organ names when loaded (Settings);
+> a file `<image>--<model folder>--yzdnn.nii.gz` of a model in the AI tab gets the names of that model's dataset.json
+> (e.g. *LungLobes--uldct-1000ep* → Left_Lower_Lobe …; only the uldct sets and the combined map get the organ names);
+> **right-click on a segmentation in the image list → 🔢 Count number of objects** shows, in the Segment tab, how
+> many separate objects each label has (26 or 6 neighbours), the largest and total volume (📋 Copy for Excel;
+> script `countobjects [k]|conn=6`);
 > new labels take the next colour of a 150-colour list (label menu ⋯ → *Suggest a new colour*).
 
 ### Installing on a new PC (no Python)
@@ -2158,10 +2190,13 @@ records which image went to which input. The same mapping is set for database se
 * **Speed** (AI tab → Configuration, nnU-Net): **🐇 Ultra fast (CPU)** = 1 fold, no mirroring, step 0.95, input
   cropped to the body — the fastest and **not accurate** (rougher borders): meant for a quick result when nnU-Net runs
   on the CPU (a computer without a suitable GPU); an orange warning is shown while it is chosen; **⚡ Fast** = 1 fold,
-  no mirroring, step 0.7, input cropped to the body; **⚖ Balanced** = every fold on this PC, no mirroring, step 0.5;
+  no mirroring, step 0.7, input cropped to the body; **⚖ Balanced** = 1 fold, no mirroring, step 0.5 (the whole
+  image); **⚖ Balanced (5 folds)** = every fold on this PC (up to 5, averaged), no mirroring, step 0.5;
   **🎯 Accurate** = every fold, mirroring, step 0.5.
   Changing any of them by hand shows *custom*. **One fold by default:** a model runs its first fold on this PC unless
-  you tick more folds (or choose Balanced / Accurate); the models already in the list were set to one fold once.
+  you tick more folds (or choose Balanced (5 folds) / Accurate); the models already in the list were set to one fold
+  once. **Image-to-image models** (AI image enhancement → Run → *Speed*): **⚖ Balanced** = 1 fold, **⚖ Balanced
+  (5 folds)** = every fold on this PC, their images averaged.
 * **Workers** (nnU-Net): the processes that prepare the image and write the result next to the GPU. *auto* (0) picks
   them for this PC, model and image: the model's spacing, patch size and number of classes (plans.json /
   dataset.json) and the image size give the memory each worker needs (e.g. a many-class model such as Bones (CT) on a
@@ -2457,7 +2492,10 @@ image-to-image/<group>/<Task>/...   (fold_k folders or a checkpoint)
 segmentation/nnInteractive/<model>/...
 ```
 
-and press **Scan and add** (empty folders are listed as *coming soon*). Image-to-image folders below the task are their
+and press **🔎 Scan**: the trained models are listed; **➕ Add…** next to one asks for its **name** (how the AI tab
+lists it; " · " makes levels) and a **comment** (shown with its information), then adds it. Models already added show
+**✔ added**. **🔎 Scan and add all** adds every model at once under names made from its folders (empty folders are
+listed as *coming soon*). Scripts: `modeltreeadd scan`, `modeltreeadd <k>|name=…|comment=…`. Image-to-image folders below the task are their
 own levels in the lists, e.g. `image-to-image/LowCountNM/LowCountPET-no-segment/QuadraSiemens/10%/<model>` is shown
 under *LowCountNM → LowCountPET-no-segment › QuadraSiemens › 10%*; a model folder named
 `model--weights--…--patch--3D` (e.g. `swin--light--2.0mm--96--15703K-3D`) is shown as *swin · light · 2.0mm · 96 ·

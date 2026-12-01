@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.3 — 2026-12-01
+
+* **Count number of objects**: right-click on a segmentation in the image list → *🔢 Count number of objects*: the Segment tab shows for every label how many separate objects it has, the largest and the total volume (26 or 6 neighbours; 📋 Copy for Excel).
+* **Label names of your own models**: a segmentation file `<image>--<model folder>--yzdnn.nii.gz` of a model in the AI tab gets the label names of that model (its dataset.json).
+* Fixed: a model with "uldct" in its name (e.g. a lung lobes model) got the low-dose CT organ names; these names are now used only for the uldct organ sets and the combined organ map.
+
+## 0.2.2 — 2026-11-30
+
+* **Faster organ and vertebrae maps with 3–6 mm models**: organ-guided lesion tracking has a *Model spacing* choice (2–6 mm, default 4 mm), and Batch → CT dose + scan range now also uses a vertebrae model of the chosen spacing (`vertebrae_3mm` … `vertebrae_6mm`). Models of that spacing that are not on the PC: the 2 mm ones are used.
+* **Fold the tool panel by hand**: with the panel pinned, click the open tab again and the panel folds to its column of tabs; click any tab to open it again at the same width.
+* **Auto-hide** no longer hides the tool panel while you work in the *Find a model* window with its basket (or any window opened over the images).
+* **Adding your own models** (Model library → Model folder): **🔎 Scan** lists the trained models of a folder, and **➕ Add…** adds one of them under a name you choose, with a comment shown with its information. *Scan and add all* still adds everything at once.
+
+## 0.2.1 — 2026-11-26
+
+* **nnU-Net engines** (AI segment → Run → Engine): **⚡ Fast (PyTorch)**, the default, does every nnU-Net step on the GPU — the first label of a whole-body CT is ready about 5–8× sooner than with nnU-Net's own predictor, with the same labels; **🚀 TensorRT (Rust)** runs the model without Python (needs the TensorRT runtime, about 3 GB, fetched once with *⬇ Get the TensorRT runtime*; the first run of a model builds its engine, 1–3 min); **nnU-Net (standard)** as before. The speed presets apply to every engine.
+* **Image-to-image models** have the same choice (AI image enhancement → Run → Engine): TensorRT (Rust), Fast (PyTorch) and Standard, the same image.
+* **Three AI tabs**: *Segment* (drawing and analytical tools), *🤖 AI segment* with a switch between **nnU-Net models** and **nnInteractive** (each shown in full, the model list always on top) and *✨ AI image enhancement* (the model list on top).
+* The chosen engine and speed are marked **✔** and filled in their colour; the other choices are pale.
+* Each AI tab has its own basket, run queue and progress bars.
+* Speeds: **⚖ Balanced** is now 1 fold; the new **⚖ Balanced (5 folds)** runs every fold. Image-to-image models have the two Balanced choices too.
+* Licence request: search the country list by typing.
+* **Body contour → Create the bed contour** (CT): the CT table as label 2 "CT table" next to the body.
+* Fixed: image-to-image models failed with "… is not a gzip file" (0.2.0); the standard image-to-image runner could leave a strip of the image empty; a TensorRT run no longer affects the next Python run.
+
 ## 0.2.0 — 2026-11-25
 
 * **Diagnostic reference levels (DRL)** in Batch → ☢ CT dose + scan range: for every scan its DICOM tags (protocol, scanner, patient sex, age, weight, height …), the arm position, the NCICT phantom and scan range, and for PET / SPECT the injected activity × the ICRP 128 adult coefficient. A DRL summary grouped by any columns (median, quartiles; the third quartile is the DRL). Organ models of 2 mm or 3–6 mm (faster).
@@ -11,6 +36,8 @@
 * **150 label colours**: new labels take the next unused colour; label menu ⋯ → *Suggest a new colour*.
 * **New look**: the *Silk* style (calm grey canvas, white cards, pill buttons, soft shadows) and the *Vivid* colours are the default; five new light themes; the theme lists can show only light or only dark themes.
 * Batch tab: everything fits the panel (rows wrap, no text cut off).
+* System monitor in the top bar: the load bars under CPU, RAM, GPU and VRAM are back in every style, thicker and coloured by load.
+* Appearance: the colour theme is at the top, in two drop-downs side by side (light themes, dark themes).
 
 ## 0.1.9 — 2026-11-23
 
