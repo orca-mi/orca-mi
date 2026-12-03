@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.5 — 2026-12-03
+
+- Lesion tracking: Side by side buttons (Two MPRs / Two 3D views) put the baseline on the left and the follow-up on the right.
+- Lesion tracking: each suggested link and each lesion row has a 👁 switch (the crosshair goes to the lesion) and a 〰 lines switch (a dashed line joins the lesion across the side-by-side views, axial to axial, 3D to 3D, with its names, e.g. B1 ↔ F2). Both switch on and off with a click; "〰 Show the lines" turns all lines on or off.
+- Lesion tracking: lesions grouped and filtered (new, disappeared, RECIST responded / not, PERCIST responded / not; per lesion, baseline → last time point), each with a description: organ, the vertebra it lies in or the nearest vertebra and its distance in cm, sizes, response and how it was matched. The groups and descriptions are also in the report.
+- Lesion tracking: Link by clicking also works on the 3D views; when several lesions are under the click, the one seen first from that view is chosen.
+- Lesion tracking: "✂ Crop to the body contour" when creating the organ / vertebrae maps (faster); a button hides or shows the organ masks.
+- File → 🔄 Update patient database: every segmentation changed or made in the session and every image made here (AI results, filters …) is written into its study of the patient database (DICOM SEG / image series in the same study, or NIfTI next to image files; into an "ORCA-MI" folder, nothing overwritten), after a confirmation, and the database is indexed again.
+- AI segment: the Run section's batch queue can be filtered by modality.
+- AI segment: ▶ Run queue runs every model of the basket on the ticked images; the basket shows readable model names and opens as tiles (name, category, light / benchmark variant, status).
+- AI segment: adding a model to the basket selects it, and the Speed choice (Balanced …) applies to every model in the basket.
+- AI models whose Python has no torch (e.g. the base conda) now run with a Python of this PC that has torch and nnU-Net.
+
 ## 0.2.4 — 2026-12-01
 
 * **📦 Move models to a PC without internet** (Tools → *Move models to another PC*, also next to *Model library* in the AI tabs): export the nnU-Net, image-to-image and nnInteractive models you choose — and optionally the AI Python environment — into one zip, copy it (USB disk, network share) and import it on the other PC. The models appear at once in the AI tabs and the nnInteractive list with all their settings; nothing is overwritten.
