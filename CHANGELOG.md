@@ -8,6 +8,7 @@
 - Lesion tracking: Link by clicking also works on the 3D views; when several lesions are under the click, the one seen first from that view is chosen.
 - Lesion tracking: "✂ Crop to the body contour" when creating the organ / vertebrae maps (faster); a button hides or shows the organ masks.
 - File → 🔄 Update patient database: every segmentation changed or made in the session and every image made here (AI results, filters …) is written into its study of the patient database (DICOM SEG / image series in the same study, or NIfTI next to image files; into an "ORCA-MI" folder, nothing overwritten), after a confirmation, and the database is indexed again.
+- Reports: the HTML summary is also saved as a PDF (report.pdf, printed by Microsoft Edge or Chrome in the background; option "summary (PDF)").
 - AI segment: the Run section's batch queue can be filtered by modality.
 - AI segment: ▶ Run queue runs every model of the basket on the ticked images; the basket shows readable model names and opens as tiles (name, category, light / benchmark variant, status).
 - AI segment: adding a model to the basket selects it, and the Speed choice (Balanced …) applies to every model in the basket.
