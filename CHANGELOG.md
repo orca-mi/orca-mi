@@ -2,6 +2,7 @@
 
 ## 0.2.5 — 2026-12-03
 
+- Reports: the lesion tracking report includes screenshots of the 3D views (with the lesion names) in the PNG folder, the HTML and the PDF; the report window has ☑ select all / ☐ deselect all.
 - Lesion tracking: Side by side buttons (Two MPRs / Two 3D views) at the top of the tab put the baseline on the left and the follow-up on the right; ⟲ Reset lesion tracking starts again (images and segmentations stay).
 - Lesion tracking: each suggested link and each lesion row has a 👁 switch (the crosshair goes to the lesion) and a 〰 lines switch (a dashed line joins the lesion across the side-by-side views, axial to axial, 3D to 3D, with its names, e.g. B1 ↔ F2). Both switch on and off with a click; "〰 Show the lines" turns all lines on or off.
 - Lesion tracking: lesions grouped and filtered (new, disappeared, RECIST responded / not, PERCIST responded / not; per lesion, baseline → last time point), each with a description: organ, the vertebra it lies in or the nearest vertebra and its distance in cm, sizes, response and how it was matched. The groups and descriptions are also in the report.
