@@ -1,9 +1,32 @@
 # Changelog
 
+## 0.2.4 — 2026-12-01
+
+* **📦 Move models to a PC without internet** (Tools → *Move models to another PC*, also next to *Model library* in the AI tabs): export the nnU-Net, image-to-image and nnInteractive models you choose — and optionally the AI Python environment — into one zip, copy it (USB disk, network share) and import it on the other PC. The models appear at once in the AI tabs and the nnInteractive list with all their settings; nothing is overwritten.
+* **Single time point dosimetry curves** (Dosimetry tab): activity, cumulative time-integrated activity and TIAC over time for every segment (Hänscheid's area-equivalent curve, Madsen dashed when a population half-life is set; hover for values; 💾 Curve CSV).
+* **Administered activity** in single time point dosimetry: the table adds the TIAC (time-integrated activity coefficient) and the % of the administered activity at the scan; the CSV has the equivalent diameter and both TIACs.
+* **Reliability notes** in single time point dosimetry: Lu-177 scan time compared with the preferred ~96 h, segments smaller than 30 mm (partial-volume effect) flagged, density other than 1 g/mL noted.
+* **Threshold → label**: a histogram of the image right under the limits — drag the green (lower) or red (upper) line, or click to put the nearer limit there; a log value axis keeps wide PET images in Bq/mL readable. **🎯 Pick lower / upper** on the image like a colour picker (mean of a 2 mm sphere around the click), and limits from **percentiles** (e.g. p95–max, zeros left out).
+* **Mask image to segments** (Image menu): the replaced voxels can now take a value you type or **🎯 pick on the image** (mean of a 2 mm sphere), or a **percentile** of the whole image, the kept voxels or the replaced voxels (zeros can be left out).
+* **Tabs in a new order**: Image, Image info (was *Info*), Registration, Segment, 3D view, AI segment, AI image enhancement, Lesion tracking, Dosimetry, CT dose, Cardiac, Compare images, Prognosis, Scoring, Batch, Train AI, Results.
+* **Simple mode**: the *More options* chips are now at the top of each tab, and a section you add opens right under them (no scrolling, nothing jumps).
+* **🔎 Search in every menu**: File, View, Image, Segmentation, Tools and Help start with a search box; only the matching items stay.
+* **Model library search**: keywords and a modality filter (CT, PET, PET/CT, SPECT, MR); models made for a small GPU show how much faster they run than the 8 GB benchmark (e.g. ⚡ 2 GB GPU · ≈4.5× faster).
+* **Organ-guided lesion tracking on PET**: organs + vertebrae also on an FDG PET (new PET vertebrae model), and the missing models download from the online list right in the Lesion tracking tab.
+* **Lesion tracking**: the CT vertebrae come from the new VerSeg (CT) model (TotalSegmentator is no longer used); for the chosen model spacing, every organ set and the vertebrae use the closest spacing available (2 mm, 4 mm, ULR …); the *lesions* list can show only the chosen image's study (*this study only*).
+* **Light models** (⚡ light 2 GB / 4 GB, e.g. FDG PET lesions, vertebrae) are listed next to the benchmark 8 GB ones, with readable names.
+* **🗂 Segmentations by study** (toolbar): each view shows only the segmentations of its own study (both studies when images of two studies are fused).
+* **▢ Empty views** (image list): takes the images out of every view to drag new ones onto them.
+* **AI segment tab**: *More options* at the top; *Move models to another PC* is one of them.
+* **Model import** (Move models to another PC): the zip's list loads in the background with a spinner, the models are grouped by kind (foldable, with a tick per group), the list scrolls with *Import* above it, and the progress bar shows the file being written.
+* Fusion: a PET fused with *All views* no longer appears on the CTs of other studies shown in the other views (1×3 layout); with Sync overlay off it goes on its own view only.
+* Single time point dosimetry: the Madsen dose and Madsen / Hänscheid ratio are next to the Hänscheid dose again (they were pushed out of sight by long warnings); warnings are listed below the table.
+
 ## 0.2.3 — 2026-12-01
 
 * **Count number of objects**: right-click on a segmentation in the image list → *🔢 Count number of objects*: the Segment tab shows for every label how many separate objects it has, the largest and the total volume (26 or 6 neighbours; 📋 Copy for Excel).
 * **Label names of your own models**: a segmentation file `<image>--<model folder>--yzdnn.nii.gz` of a model in the AI tab gets the label names of that model (its dataset.json).
+* **Ctrl+Z** undoes every segmentation change one step at a time, including each nnInteractive click, the 3D eraser and removed objects.
 * Fixed: a model with "uldct" in its name (e.g. a lung lobes model) got the low-dose CT organ names; these names are now used only for the uldct organ sets and the combined organ map.
 
 ## 0.2.2 — 2026-11-30

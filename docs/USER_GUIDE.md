@@ -60,6 +60,7 @@ In the program: **Help → 📖 User guide** opens this guide; **Help → 🐞 R
 * [3. Segmentation and measurements](#3-segmentation-and-measurements)
     * [▦ Segmentations on every image (as in 3D Slicer)](#-segmentations-on-every-image-as-in-3d-slicer)
     * [🎯 nnInteractive: progress and inference region](#-nninteractive-progress-and-inference-region)
+    * [Setting the threshold limits](#setting-the-threshold-limits)
     * [Live threshold](#live-threshold)
     * [Double threshold (two images, AND / OR)](#double-threshold-two-images-and--or)
     * [🧍 Body contour](#-body-contour)
@@ -91,6 +92,7 @@ In the program: **Help → 📖 User guide** opens this guide; **Help → 🐞 R
     * [Inputs of multi-channel models: which image is which](#inputs-of-multi-channel-models-which-image-is-which)
     * [AI inference details](#ai-inference-details)
     * [Distributing models (download links)](#distributing-models-download-links)
+    * [📦 Moving models to a PC without internet](#-moving-models-to-a-pc-without-internet)
     * [🧠 Downloadable models (Google Drive links)](#-downloadable-models-google-drive-links)
     * [Model library file (your future models)](#model-library-file-your-future-models)
     * [🏋 Train tab: your own nnU-Net and fine-tuned nnInteractive](#-train-tab-your-own-nnu-net-and-fine-tuned-nninteractive)
@@ -133,7 +135,7 @@ the request form shows this computer's **PC code** (made from Windows' installat
 the computer) and asks for your own name for the computer (e.g. *office PC, left table*); both are sent with the request
 and written into the licence, which then works on that computer only. A new or reinstalled computer needs a new
 licence (the request form is filled in for you). Without one it runs as a **7-day
-trial** on each computer: the Image, Segment (nnInteractive included) and Info tabs, viewing, the image tools, NEMA
+trial** on each computer: the Image, Segment (nnInteractive included) and Image info tabs, viewing, the image tools, NEMA
 IEC and every save / export work; the other tabs can be looked at (view only). After 7 days only the licence screen is
 left. **Help → 🔑 Licence…**: *Request your free licence* (a short form sent to the author, like feedback; the
 author's e-mail is shown with a copy button) and *Load licence file…* (or drop the `.lic` file onto the window). Once
@@ -223,7 +225,8 @@ NPS folded); Info — nickname (patient & study folded).
 
 * **🙂 Simple** (new installations start in it): every tab is there, in the same order, but each shows only its basic
   options (e.g. Image: window / level, colormap, fusion, PET / SPECT units, display). The other sections are the
-  **More options** chips below them: click a chip to show that section, click it again (✕) to hide it. Chips stay open
+  **More options** chips at the top of the tab: click a chip to show that section (it opens right under the chips,
+  above the basic options), click it again (✕) to hide it. Chips stay open
   until ORCA-MI is closed. The menus and the toolbar are the same as in Expert mode.
 * **🛠 Expert**: every section of every tab at once (ORCA-MI as before 0.1.3). Updates from 0.1.2 or older keep this
   mode.
@@ -244,7 +247,7 @@ Script: `uimode simple|expert`.
 | Fusion overlay | Shift + drag a thumbnail onto a viewport |
 | nnInteractive | left = include, Ctrl + left = exclude, Enter = next object |
 | Brush size | `[` `]`, or hold B (or Alt) + wheel, up to 128 mm (Shift + paint erases) |
-| Undo / redo | Ctrl+Z / Ctrl+Y |
+| Undo / redo | Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z): every change of the segmentation is one step — brush stroke, threshold, morphology, 3D eraser, removed object, post-processing, each nnInteractive click (nnInteractive goes back one click too). Up to 30 steps. |
 | Presets | 1…9, 0 = smart window |
 
 **Same scale in every view** (View menu, on by default): 2D views of the same orientation show one millimetre with
@@ -253,6 +256,10 @@ side by side show the anatomy at the same size. The view with the largest field 
 as usual (or *Sync zoom & pan*). Script: `samescale 0|1`.
 
 ### The menus
+
+**🔎 Search a menu:** every drop-down menu (File, View, Image, Segmentation, Tools, Help) starts with a search box,
+ready to type in as soon as the menu opens. The items that contain all the words you type stay (sub-menus are opened
+in place, their name above their items); Esc clears the search.
 
 The drop-down menus are sorted into categories:
 
@@ -450,9 +457,9 @@ message shows the window chosen. The SUV presets stay in the W/L menu (without a
 
 ### The tool panel and its icon rail
 
-The tool panel on the right has a rail of coloured icons with the tabs' names (Image, Segment, 3D view,
-Registration, AI models, Scoring, Dosimetry, CT dose, Cardiac, Compare images, Lesion tracking, Batch, Train AI,
-Results, Info). Hover over an icon for what the tab does; the open tab's name and purpose are shown over its content.
+The tool panel on the right has a rail of coloured icons with the tabs' names, top to bottom: Image, Image info,
+Registration, Segment, 3D view, AI segment, AI image enhancement, Lesion tracking, Dosimetry, CT dose, Cardiac,
+Compare images, Prognosis, Scoring, Batch, Train AI, Results. Hover over an icon for what the tab does; the open tab's name and purpose are shown over its content.
 *View → ▥ Tool panel icons* (or the Appearance page) makes the rail small, medium or large; drag the panel's left
 edge to make the panel wider.
 
@@ -548,6 +555,15 @@ in the Segment tab (🎨 Recolor labels).
 
 * **⊕ Sync overlay** (toolbar, Image tab, key `O`, on by default): the fusion overlay and its opacity are the
   same in every view of the same image (all MPR planes). `,` and `.` lower or raise the overlay opacity.
+  A fusion overlay dropped with *All views* goes on the view it was dropped on and (Sync on) on the views of that
+  same image only: in a 1×3 layout with the CT of three studies, the PET of one study is fused on its own view, never
+  on the CTs of the other studies.
+* **▢ Empty views** (top of the image list, next to ✕ and ➕): takes the images out of every view (they stay
+  loaded), so you can drag the ones you want onto empty views.
+* **🗂 Segmentations by study** (toolbar, next to the layout buttons): each view shows only the segmentations of its
+  own study — the CT and PET of one study show that study's segmentations; a CT of one study fused with an image of
+  another study shows both studies'. Off: every segmentation is shown on every image it overlaps (script
+  `segbystudy on|off`).
 * **Change role after loading:** right-click an image → *🔁 Change role* (image / overlay on a viewport /
   segmentation of another image). In the Segment tab, ⋯ next to a segmentation converts it to an image or moves /
   copies it to another image. Python: `v.set_role(1, "seg", 0)`.
@@ -775,7 +791,13 @@ inside the chosen labels of any segmentations (of any image: they are mapped ont
 neighbour). Outside value 0, the image minimum or any value; *keep outside* removes the segments instead; *crop*
 cuts the result to the kept region. As `yazdan.image.mask_image_to_seg`, but without its loss of edge voxels (that
 function resamples the label map with linear interpolation, which drops about 2 % of an LV mask on the same grid).
-Script: `maskimage image=0|seg=0:1:1;0:1:2|value=0|invert=0|crop=0`.
+The replaced voxels (outside the segments, or the segments themselves with *keep outside*) become **0**, the **image
+minimum**, **this value** (type it, or **🎯 Pick on the image**: click on any view, the mean of a 2 mm sphere around
+that point is used, as in Threshold → label) or a **percentile** (e.g. 1 %) of *the whole image*, *the kept voxels* or
+*the replaced voxels* (*ignore 0* leaves out voxels that are exactly 0). The value used is written in the log.
+
+Script: `maskimage image=0|seg=0:1:1;0:1:2|value=0|invert=0|crop=0`; a percentile instead of the value:
+`…|pct=1|of=image|kept|replaced|nozero=1`.
 
 ### ✖ Scaling the values
 
@@ -998,7 +1020,7 @@ Script: `braineir pet=0|gm=0:0:0|wm=0:1:0|min=0.1|max=15|step=0.1|gmv=1|wmv=0.25
 opened by double-click, drag & drop or File → Open: **MPR** by default, any other layout, or *keep the current
 layout*.
 
-**Nickname from the header** (Info tab → Nickname & comments): tick **modality**, **date** and **scanner**, press
+**Nickname from the header** (Image info tab → Nickname & comments): tick **modality**, **date** and **scanner**, press
 **✏ Name from header**: the nickname becomes e.g. `CT--2018-11-15--Symbia Intevo 16` (series / study date, scanner
 model); you can still type your own. Script: `nickname auto[=modality,date,scanner]`.
 
@@ -1057,7 +1079,7 @@ to this study*), or onto *No study*. A window names both studies and the number 
 ORCA-MI; the files on disk change only when you save or export). Script: `relink image=<image>|study=<image of
 that study>|none`.
 
-Info tab → Nickname: **✏ Name all images of this study** / **✏ Name all loaded images** give every image its nickname from its header (the modality / date / scanner parts ticked there).
+Image info tab → Nickname: **✏ Name all images of this study** / **✏ Name all loaded images** give every image its nickname from its header (the modality / date / scanner parts ticked there).
 
 Right-click a study bar → **✏ Rename study** changes the study's name (description) for all its images; they stay in it. Right-click a study bar → **❌ Close this study** (then *Yes, close N images*) closes all its images at once.
 
@@ -1231,6 +1253,26 @@ Script: `combinelabels [label]` (default the active label; prints `[combinelabel
 
 Script / Python: `nnregion whole`, `nnregion auto 160`, `nnregion x0,y0,z0,x1,y1,z1` (voxels), `nnregion grow=0`;
 `nnwait` waits until every prompt is answered and prints the region, voxels and timing.
+
+### Setting the threshold limits
+
+Segment tab → **Threshold → label** offers four ways to set the **lower** (green) and **upper** (red) limits, besides
+typing them:
+
+* **Histogram** of the image right under the values: drag the green or red line to move that limit (a press near a
+  line takes it), or click anywhere to put the nearer limit there; hover for the value under the pointer. The range
+  kept is shaded. *whole image* shows the image's 0.5–99.9th percentile range (widened to the limits), *around the
+  limits* zooms on them. **log axis** puts the values on a logarithmic axis, so the background and the hot spots of
+  a PET in Bq/mL are both readable; it is switched on by itself for images with such a wide range.
+* **🎯 Pick lower / 🎯 Pick upper**: like the colour picker of a paint program. Press it, then click on the image in
+  any view: the **mean of a small sphere** around that point (radius 2 mm by default, *sphere radius*) becomes the
+  limit; the result (value, number of voxels) is shown under the buttons. Esc cancels.
+* **Percentiles**: type the lower and upper percentile (e.g. 95 % to 100 % = the hottest 5 % of the voxels) and press
+  **⟶ set limits**, or a quick button (p90–max … p99.9–max). *ignore 0* leaves out the voxels that are exactly 0
+  (outside the field of view).
+* The presets as before: *use window*, *> 40 % max (PET)*, *SUV ≥ 2.5*, *bone > 200 HU*.
+
+Scripts: `thrpick lower|upper <x>,<y>,<z>[|mm=2][|img=<index>]` (world mm), `thrpct <lower %>,<upper %>[|nozero=0]`.
 
 ### Live threshold
 
@@ -1549,12 +1591,22 @@ in opposite directions: each constraint makes the registration follow the object
     A(t) · e^{λt} / λ, λ = ln 2 / T, shown next to Hänscheid (Madsen / Hänscheid ratio). A T above the physical
     half-life is flagged; when Hänscheid is off by more than 10 % for the T typed, the row says so. No population
     values are built in: use those of your radiopharmaceutical / centre.
-  * CSV / copy of the table. Estimates for research (single time point: typically 10–30 % for organs, more for lesions).
+  * **Administered** (GBq, optional: net syringe activity): the table adds the **TIAC** (time-integrated activity
+    coefficient = TIA / administered activity, h; hover: % of the administered activity at the scan).
+  * **Reliability notes**: for Lu-177 the scan time is compared with the preferred ~96 h (90–102 h best, 72–120 h
+    reduced, ≤ 48 h or ≥ 144 h poor, especially for the kidneys); segments with an equivalent sphere diameter below
+    30 mm are flagged (partial-volume effect: dose likely too low); a density other than 1 g/mL is noted.
+  * **📈 Curves** below the table: **Activity (MBq)**, **Cumulative TIA (MBq·h)** or **TIAC (h)** over time, for every
+    segment or one: solid = Hänscheid's area-equivalent curve 2·A(t)·e^{−ln2·τ/t} (its effective half-life is the scan
+    time by construction), dashed = Madsen with the T_eff you typed, ● = the measured point, dashed line = the scan.
+    Hover for the values at a time. These are not fitted patient kinetics (one time point). **💾 Curve CSV…** saves
+    the sampled curves (script: `stp …|admin=<GBq>|curvecsv=<path>`).
+  * CSV / copy of the table (now with the equivalent diameter, % administered at the scan and the TIACs). Estimates for research (single time point: typically 10–30 % for organs, more for lesions).
   References: Hänscheid H et al., J Nucl Med 2018;59:75–81 (TIA ≈ A(t)·2t/ln 2; single SPECT/CT at ≥ 96 h for
   Lu-177 DOTATATE / DOTATOC, larger errors at 24–48 h); Madsen MT et al., Med Phys 2018;45:2318–2324 (TIA =
   A(t)·e^{kt}/k with the population clearance rate k = ln 2 / T_eff; least sensitive to the patient's own T_eff when
   the scan is near the mean life 1.443 · T_eff).
-  Script: `stp img=<i>|hours=<h>|nuclide=Lu-177|factor=1|decaycorr=0|density=1|energy=<MeV>|halflife=<h>|duration=<min>|segs=<img>:<seg>;…|teff=<segment / label>=<h>;…`.
+  Script: `stp img=<i>|hours=<h>|nuclide=Lu-177|factor=1|decaycorr=0|density=1|energy=<MeV>|halflife=<h>|duration=<min>|segs=<img>:<seg>;…|teff=<segment / label>=<h>;…|admin=<GBq>|curvecsv=<path>`.
 * **Dose image:** RTDOSE (auto-detected) or any absorbed-dose map, e.g. from voxel dosimetry. Use *× scale to Gy*
   for cGy or mGy. Set the prescription / reference dose (or use = Dmax).
 * **DVH (dose–volume histogram)**, one section: first the **structures** (the organs / lesions the DVH is
@@ -1969,8 +2021,17 @@ up to 9 follow-ups (**➕ Add follow-up**; ✖ next to a follow-up removes it).
 * **🎯 Conventional (registration)**: each follow-up registered onto the baseline (Register tab or a saved
   registration); lesions linked by distance.
 * **🦴 Organ-guided (anatomy)**: no registration. *Anatomy* chooses **🫁 Organs only (CT or PET)** or
-  **🫁🦴 Organs + vertebrae (CT)**. For the baseline and each follow-up choose its **anatomy image** (its CT, or the
-  PET itself for Organs only; *automatic* = the CT of the same study, else the image). Next to *organ map* and
+  **🫁🦴 Organs + vertebrae (CT or PET)**. For the baseline and each follow-up choose its **anatomy image** (its CT, or
+  the PET itself; *automatic* = the CT of the same study, else the image). On an FDG PET the vertebrae come from the
+  **PET vertebrae model** (model library: organs · FDG (PET) · VerSegPET, 36 MB, made for a 2 GB GPU, the same
+  vertebra labels as the CT model): **⬇ Download PET vertebrae model** gets it from the online list, then
+  🧠 Create. Missing organ models have a **⬇ Download the organ models** button too. On a CT the vertebrae come
+  from the **CT vertebrae model VerSeg (CT)** (no longer TotalSegmentator; **⬇ Download CT vertebrae model**).
+  **Model spacing**: each organ set (uldct_set_1…5: 2 mm, ULR = 6 mm …) and the vertebrae model use the trained
+  folder whose spacing (from its plans.json) is closest to the one chosen; equally close: the benchmark (8 GB) plan,
+  then the finer spacing. Light and benchmark folders of one model (e.g. *⚡ light 2 GB · 3 mm*, *benchmark 8 GB*)
+  are all candidates. The *lesions* list shows only the segmentations of the chosen image's study (*this study only*,
+  untick for all). Next to *organ map* and
   *vertebrae map* **🧠 Create** makes the map right there (CT: the 5 low-dose CT organ models; PET: tracer FDG = the
   3 FDG PET organ models, the same 22 organs; vertebrae: the TotalSegmentator vertebrae model on the CT —
   **⬇ Download vertebrae model** shows its licence and downloads it). *Find lesions* also makes any missing map first
@@ -2236,7 +2297,36 @@ records which image went to which input. The same mapping is set for database se
   ORCA-MI stops it (log: *stopped to release the GPU memory*). Only nnInteractive keeps its model on the GPU while
   the Segment tab uses it (**⏹ Stop** in its nnInteractive section frees that memory).
 
+### 📦 Moving models to a PC without internet
+
+Hospital PCs often cannot download models (or the AI Python environment). Install ORCA-MI there as usual, then move
+the models from a PC that has them: **Tools → 📦 Move models to another PC…** (also in the AI tabs: the section
+*📦 Move models to another PC*, under *More options* in Simple mode).
+
+* **📤 Export** (on the PC with the models): tick the models — **nnU-Net segmentation**, **image-to-image**
+  (regression) and **nnInteractive** models, every model of the AI tabs and of the nnInteractive list whose files are
+  on this PC, with their sizes — and optionally the **AI Python environment** (Python, PyTorch, nnU-Net,
+  nnInteractive; several GB, for a PC that cannot install it: it needs a similar NVIDIA driver there). **📦 Export to
+  a zip…** writes one zip (not compressed: model weights hardly compress; any size). ⏹ Stop cancels.
+* Copy the zip to the other PC (USB disk, network share). Nothing is sent over the internet.
+* **📥 Import** (on the other PC): **📂 Open a models zip…** reads the list in the background (a spinner shows; the
+  app stays usable). The models are grouped by kind (nnU-Net, nnInteractive, image-to-image, AI Python environment)
+  in groups you can fold, each with a tick for the whole group; untick what you don't want, then
+  **📥 Import** (above the list; the progress bar shows the file being written). The models go into ORCA-MI's model folders (`%LOCALAPPDATA%\ORCA-MI\models`, named like the
+  model library; a folder already in use is kept and the import goes next to it, "… (imported 2)") and appear at once
+  in the AI tabs with all their settings (folds, speed, engine, comment …) and in the nnInteractive model list. A model
+  with the same name is pointed to the imported files. The Python path is set to this PC's AI environment (the
+  imported one when it came with the zip and none was set).
+* Script: `modelzip list`, `modelzip export <zip>|names=<model>;…|env=1`, `modelzip import <zip>[|names=…]`,
+  `modelzip` (opens the window).
+
 ### Distributing models (download links)
+
+**🔎 Search models** (top of the Segmentation / Image-to-image / Other tabs of the model library): keywords (all must
+appear in the name, description, card or, for a model on this PC, its label names; *VerSeg* also answers to
+*vertebrae*, *spine*) and a **modality** choice (CT, PET, PET/CT, SPECT, MR, Other). A model made for a small GPU
+shows **⚡ 2 GB GPU · ≈4.5× faster than 8 GB**: from its *model-information.json*, its computation per image
+compared with nnU-Net's default 8 GB plan (hover: GPU memory, parameters).
 
 Tools → **⬇ Model library** lists every model with its status, its download link and an **Install / Update**
 button. Models are downloaded only there: the AI tab shows no download link and no install button.
@@ -2955,7 +3045,7 @@ database/
   reference*, *Confidence*, *Differences found* and *Comments*; mark the differing regions with 📌 Annotate (A),
   and those points are saved with the scores.
 * **Blinding:** configuration folder names are hidden (images appear as *Case N · PET*), as are file paths in
-  the Info tab and header view and the recent-files list. Documents are listed as *Document 1, 2 …* and open in
+  the Image info tab and header view and the recent-files list. Documents are listed as *Document 1, 2 …* and open in
   their own window (system PDF viewer).
 * **Order:** *patient by patient, configurations random* (optionally random patient order), *fully random*, or
   *in order*. The order is reproducible per reader.
