@@ -2,6 +2,8 @@
 
 ## 0.2.5 — 2026-12-03
 
+- Model information: 📊 shows the network of a model next to nnU-Net's default 8 GB plan (the two U-Nets, a table and the ratios), in the AI tab (rows and right-click menu), the Find a model window and the model library, for models whose folder has the plot.
+- AI segment: Modality filter (CT, PET, PET+CT, SPECT …) for the model list and the Find a model window. Models trained several ways show as one row with a version choice: the benchmark (8 GB plan) is the default and every other trainer shows its inference time compared with it, also in the model library. The low-dose CT organ sets (HR 1 mm, LR 2 mm, ULR 6 mm) are one ULD CT task where you choose the spacing; the basket shows the spacing of each model.
 - Reports: the lesion tracking report includes screenshots of the 3D views (with the lesion names) in the PNG folder, the HTML and the PDF; the report window has ☑ select all / ☐ deselect all.
 - Lesion tracking: Side by side buttons (Two MPRs / Two 3D views) at the top of the tab put the baseline on the left and the follow-up on the right; ⟲ Reset lesion tracking starts again (images and segmentations stay).
 - Lesion tracking: each suggested link and each lesion row has a 👁 switch (the crosshair goes to the lesion) and a 〰 lines switch (a dashed line joins the lesion across the side-by-side views, axial to axial, 3D to 3D, with its names, e.g. B1 ↔ F2). Both switch on and off with a click; "〰 Show the lines" turns all lines on or off.
