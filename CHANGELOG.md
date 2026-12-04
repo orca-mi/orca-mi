@@ -14,7 +14,8 @@
 - Reports: the HTML summary is also saved as a PDF (report.pdf, printed by Microsoft Edge or Chrome in the background; option "summary (PDF)").
 - AI segment: the Run section's batch queue can be filtered by modality.
 - Registration: the segment pickers (constraints and centring on segments) have a *this study only* tick, as in lesion tracking.
-- Model downloads are arranged by category, modality and task (e.g. organs › PET › FDG); a PET-only model of a PET/CT task now shows as PET.
+- Model downloads are arranged by category, modality and task (e.g. organs › PET › FDG); a PET-only model of a PET/CT task now shows as PET. Models downloaded with an earlier version are moved into the new folders on this PC automatically (nothing is downloaded again).
+- Model library: the Segmentation tab has Lesions / Organs tabs and modality boxes (CT, CT localizer, PET, SPECT) with the number of models; the AI tab list has the same Lesions / Organs choice and a search box. Search: all words must match the name, task, modality, label names or words like vertebrae, kidney, low-dose, topogram; upper case, spaces and dashes do not matter.
 - AI segment: ▶ Run queue runs every model of the basket on the ticked images; the basket shows readable model names and opens as tiles (name, category, light / benchmark variant, status).
 - AI segment: adding a model to the basket selects it, and the Speed choice (Balanced …) applies to every model in the basket.
 - AI models whose Python has no torch (e.g. the base conda) now run with a Python of this PC that has torch and nnU-Net.
