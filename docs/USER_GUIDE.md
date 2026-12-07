@@ -1614,7 +1614,10 @@ in opposite directions: each constraint makes the registration follow the object
   computed for): any segmentation or RTSTRUCT on any image (for example the CT), ticked ones included. The dose is
   sampled at every structure voxel through world coordinates, so different grids and registered doses work. Then
   ▶ Compute DVH: cumulative or differential, % or cc, click legend entries to hide curves, hover for read-outs, and a
-  resizable large plot. Metrics: volume, Dmin, Dmean, Dmax, D98%, D95%, D50%, D2%, D2cc.
+  resizable large plot. Metrics: volume, Dmin, Dmean, Dmax, D98%, D95%, D50%, D2%, D2cc. Ticks **D10%** and **D90%**
+  (on by default) mark them on every curve, with the dose: cumulative = a point with dashed lines to both axes,
+  differential = a dashed line at that dose. D10% = minimum dose to the hottest 10 % (near-maximum),
+  D90% = minimum dose to 90 % of the volume (near-minimum, coverage).
 * **DVH constraints:** rows of *structure* (part of a label name, e.g. `kidney` matches `kidney_left` and
   `kidney_right`) plus an *expression*: `Dmax < 45`, `Dmean < 23`, `Dmin > 50`, `D95% > 95%Rx`, `D2cc < 60`,
   `V20Gy < 30%`, `V5Gy < 100cc`. Templates are provided for radionuclide therapy (PRRT/RLT), Y-90 SIRT and EBRT
