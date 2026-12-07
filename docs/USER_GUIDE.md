@@ -76,6 +76,7 @@ In the program: **Help → 📖 User guide** opens this guide; **Help → 🐞 R
     * [Dosimetry (☢ Dose tab)](#dosimetry--dose-tab)
     * [DVH metrics](#dvh-metrics)
     * [⚛ Dose point kernel (coming soon)](#-dose-point-kernel-coming-soon)
+    * [🫁 Lung shunt fraction (Tc-99m MAA)](#-lung-shunt-fraction-tc-99m-maa)
     * [🧪 SIRT Y-90 dose: local deposition method (LDM)](#-sirt-y-90-dose-local-deposition-method-ldm)
 * [5b. CT dose, patient size and density](#5b-ct-dose-patient-size-and-density)
     * [Density map](#density-map)
@@ -1662,6 +1663,29 @@ exported to the CSV. Python: `v.dvh(metrics="V20Gy, D20%, D10ml")` (keys `V20Gy`
 Dose tab → **Dose point kernel (DPK)** announces the next method: a dose kernel of the radionuclide moved over the
 time-integrated activity map (each voxel gets the sum of the kernel contributions of all source voxels), the deposited
 energy divided by each voxel's mass from a density map (CT, HU → g/cm³). It is not computed yet.
+
+### 🫁 Lung shunt fraction (Tc-99m MAA)
+
+Dose tab → **Lung shunt fraction**, for SIRT planning with the Tc-99m MAA scan.
+
+* **3D SPECT(/CT):** LSF = lung counts / (lung counts + liver counts), counts summed in the chosen masks (mapped onto
+  the SPECT grid). The table gives the counts, volumes (ml) and mean counts per voxel.
+* **2D planar:** per organ the geometric mean GM = √(anterior · posterior); LSF = GM lung / (GM lung + GM liver). The
+  posterior view is a separate image, or the second frame or second slice of the anterior image (both views in one
+  file). Posterior ROIs: leave the lists empty to use the anterior ROIs mirrored left-right (tick), or ROIs drawn on
+  slice 2, or choose them. With one view only, that view's counts are used.
+
+Lungs and liver can be any segments, several per organ (e.g. the lobes): **+** adds one, ✖ removes it.
+**🔍 Auto-pick** chooses the segments whose names contain lung / liver (images of the same study first).
+**🫁 Lungs + liver from the CT** (3D) runs the low-dose CT organ models (set 3 = lungs, set 5 = liver, at the spacing
+chosen for the anatomy maps) on the CT of the same study (when more than one CT is loaded, choose it in
+"CT for the organ models"; automatic = the first CT of the same study), adds "Lungs + liver (low-dose CT)" to the CT and chooses
+both. Download the sets in the model library (Organs · CT) first.
+
+The estimated mean lung dose is 49.38 · A[GBq] · LSF / lung mass (kg) for the injected activity of the SIRT section
+(lung mass 1 kg, or lung volume × 0.3 g/ml). **→ Use in the SIRT dose** sets the lung shunt of the SIRT Y-90 section.
+Script: `lsf mode=3d|image=0|lung=1:0:1|liver=1:0:2` or `lsf mode=planar|image=0|post=1|lung=…|liver=…|mirror=1`;
+`auto=1` picks the segments by name, `apply=1` copies the LSF to the SIRT section.
 
 ### 🧪 SIRT Y-90 dose: local deposition method (LDM)
 

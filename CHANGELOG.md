@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.6 — 2026-12-07
+
+- Dosimetry: 🫁 Lung shunt fraction (Tc-99m MAA) section for SIRT planning. 3D SPECT(/CT): LSF = lung counts / (lung + liver counts) in the chosen masks, with volumes. 2D planar: geometric mean √(anterior · posterior) per organ, from a separate posterior image or from the second frame / slice of the anterior image; the posterior ROIs can be the anterior ones mirrored left-right, or drawn separately. One view only also works.
+- Lung shunt fraction: lungs and liver can be any segments (several per organ, e.g. lobes); 🔍 Auto-pick chooses the segments named lung / liver; 🫁 Lungs + liver from the CT runs the low-dose CT organ models (set 3 lungs, set 5 liver) on the CT of the same study and chooses them; with more than one CT loaded you choose which CT. Shows the estimated lung dose (49.38 · A[GBq] · LSF / lung mass) and "→ Use in the SIRT dose" sets the lung shunt of the SIRT Y-90 section. Script / Python: `lsf …`.
+- AI segment: "tick all at…" in a group (e.g. the low-dose CT sets) ticks every model of the group with the same trainer or spacing at once.
+- Fix: after installing or updating (installer run as administrator), ORCA-MI was started with administrator rights and Windows blocked dragging files and folders into it until it was restarted. It now starts as the normal user.
+- Fix: creating the first body contour of a session could be slow with many models installed (the same Python was tested many times while looking for the yazdan package).
+
 ## 0.2.5 — 2026-12-03
 
 - Model information: 📊 shows the network of a model next to nnU-Net's default 8 GB plan (the two U-Nets, a table and the ratios), in the AI tab (rows and right-click menu), the Find a model window and the model library, for models whose folder has the plot.
