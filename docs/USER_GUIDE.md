@@ -437,6 +437,9 @@ Image tab → **Display** → *Corner text & orientation labels* (on/off for all
 * **orientation labels size** (8–60): the R L A P S I letters at the edges;
 * **Image name, modality and unit (top right)**: shown or hidden on its own, with its own **size**, **bold** and a
   **dark background** behind it (for images with bright edges); the fusion line (⊕ overlay and opacity) belongs to it;
+* **Slice position bar (top of each 2D view)**, on by default: a thin bar right of the A / S / C / 3D buttons of every
+  axial, coronal and sagittal view; the ▼ cursor and the number show where the shown slice lies in the stack
+  (e.g. 14/30). Script `viewtext slicebar=0|1`;
 * **↺ default sizes** puts everything back.
 
 Make the text larger before a screen capture for a slide or a figure. (*📷 Save screenshot* saves the image itself,
@@ -449,11 +452,13 @@ image's right-click menu (*◐ Window / level*) and a **right-click on a colorba
 e.g. the fused PET) list the same choices as the Image tab's *Window / level* section:
 **✨ Smart** (key **0**), **Full range**, **1–99 %**, and the presets of the image (CT: soft tissue, lung, bone,
 brain, liver, mediastinum, stroke, angio, abdomen (C 50 / W 400); PET in SUV: 0–5 … 0–15, full range, 0–50 % max), each with its centre /
-width and its key (**1–9**), with the image's current C / W at the top. The keys work on the active view.
+width and its key (**1–7**), with the image's current C / W at the top. The keys work on the active view.
+On **every image** key **0** is the smart window, **9** the 1st–99th percentile and **8** the 2nd–98th percentile of
+the values (CT angio and abdomen stay in the W/L menu, without a key).
 
 **PET and NM images** have the same number keys on every image: **0** smart window, **1** full range, **2** 0–50 % of
 the maximum, and **9 → 3** percentile windows of the body voxels (above 1 % of the maximum), brighter step by step:
-**9** p1–p99, **8** p5–p95, **7** p10–p90, **6** p15–p85, **5** p20–p80, **4** p25–p75, **3** p30–p70. A short
+**9** p1–p99, **8** p2–p98, **7** p10–p90, **6** p15–p85, **5** p20–p80, **4** p25–p75, **3** p30–p70. A short
 message shows the window chosen. The SUV presets stay in the W/L menu (without a key).
 
 ### The tool panel and its icon rail
@@ -2807,6 +2812,10 @@ header, e.g. `DOE-JOHN--ANON54121 \ 20181115--Tumor-Imaging \ 2--C2S1D0-AbdRouti
     `PatientName--PatientID / StudyDate--StudyDescription / SeriesNumber--SeriesDescription`.
     Values are cleaned like on the Rename tab (é → e, ^ and spaces → -, at most 64 letters); empty = `unknown`.
     Two different values that give the same folder name (e.g. *Müller* and *Muller*) get `_2`, with a warning.
+    **🆔 one folder per series / study** (shown on a level with SeriesDescription or StudyDescription, on by default):
+    two series (studies) with the same description but a different Series (Study) Instance UID get their own folders
+    (`Abdomen`, `Abdomen_2`) instead of sharing one; switch it off to keep them together. In scripts: `+UID` in a level
+    (`levels=PatientName/StudyDate/SeriesDescription,Modality,+UID`).
   * **Keep the folders as they are:** the converter's own behaviour: no DICOM file is copied or moved, NIfTI + Excel
     are written next to the DICOM files, in the same folders (as *Convert* with *Next to DICOM files*).
 * **Where:** *Another folder* (the output folder; several inputs are merged into one tree) or *In place* (the tree is
