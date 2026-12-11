@@ -1026,6 +1026,19 @@ Script: `braineir pet=0|gm=0:0:0|wm=0:1:0|min=0.1|max=15|step=0.1|gmv=1|wmv=0.25
 opened by double-click, drag & drop or File → Open: **MPR** by default, any other layout, or *keep the current
 layout*.
 
+**Header & info search** (Image info tab → 🔍 Search header & info, or Ctrl+F): two search fields.
+* **🔍 keywords**: any text in a field's name, tag or value (e.g. *kernel*, *slice thickness*, *Siemens*); every word must match.
+  Wildcards: `*` = any text, `?` = one character, e.g. `tomo*view` finds *Tomo SPECT View* (in this order).
+* **🏷 DICOM tag**: only these tags, written `(0055,0010)`, `0055,0010`, `00550010` or `55,10`; a group alone (`0055`)
+  shows every tag of that group (handy for private tags). Several tags: separate them with a space or `;`. Parts that
+  are not tags are shown in red.
+Every file of the series is read (in the background, after the first file is shown at once): a value that differs
+between files shows its first values and "(k different values)", and every value can be found; a field only in some
+files says "(in m of n files)". Long values are searched whole (hover a value to see all of it), and readable text inside
+binary values (e.g. Siemens CSA headers) is searched too. The image's title line says how many files were read.
+Both fields together: a field must match both. *all loaded images* searches every image; *clear* empties both fields.
+Script: `headersearch text=date|tag=0008|all=1`.
+
 **Nickname from the header** (Image info tab → Nickname & comments): tick **modality**, **date** and **scanner**, press
 **✏ Name from header**: the nickname becomes e.g. `CT--2018-11-15--Symbia Intevo 16` (series / study date, scanner
 model); you can still type your own. Script: `nickname auto[=modality,date,scanner]`.

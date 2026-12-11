@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7 — 2026-12-11
+
+- Header & info search: a second field to search by DICOM tag: `(0055,0010)`, `0055,0010`, `00550010`, or a group alone (`0055`) for every tag of that group (handy for private tags); several tags separated by a space or `;`. Used together with the text search. Script / Python: `headersearch text=|tag=|all=1`.
+- Header & info search: wildcards in the text search: `*` = any text, `?` = one character (e.g. `tomo*view`).
+- Header & info search reads every file of the series (in the background; the first file shows at once): values that differ between files are all searchable ("k different values"), tags in only some files say "in m of n files". Long values are searched whole (hover to see all), and readable text inside binary values (e.g. Siemens CSA headers) is searched too.
+
 ## 0.2.6 — 2026-12-07
 
 - Dosimetry: 🫁 Lung shunt fraction (Tc-99m MAA) section for SIRT planning. 3D SPECT(/CT): LSF = lung counts / (lung + liver counts) in the chosen masks, with volumes. 2D planar: geometric mean √(anterior · posterior) per organ, from a separate posterior image or from the second frame / slice of the anterior image; the posterior ROIs can be the anterior ones mirrored left-right, or drawn separately. One view only also works.
