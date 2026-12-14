@@ -1,10 +1,17 @@
 # Changelog
 
+## 0.2.8 — 2026-12-14
+
+- Fixed: ORCA-MI did not open on some laptops with Intel graphics (e.g. Iris Xe, UHD 620): Intel's Vulkan driver crashed at start. On Windows ORCA-MI now draws with DirectX 12 by default (View → Graphics… can still choose Vulkan or OpenGL).
+- If a start ever ends inside the graphics driver, the next start uses OpenGL by itself and keeps it; if the window cannot be opened at all, ORCA-MI starts again with OpenGL instead of closing without a message.
+
 ## 0.2.7 — 2026-12-11
 
 - Header & info search: a second field to search by DICOM tag: `(0055,0010)`, `0055,0010`, `00550010`, or a group alone (`0055`) for every tag of that group (handy for private tags); several tags separated by a space or `;`. Used together with the text search. Script / Python: `headersearch text=|tag=|all=1`.
 - Header & info search: wildcards in the text search: `*` = any text, `?` = one character (e.g. `tomo*view`).
 - Header & info search reads every file of the series (in the background; the first file shows at once): values that differ between files are all searchable ("k different values"), tags in only some files say "in m of n files". Long values are searched whole (hover to see all), and readable text inside binary values (e.g. Siemens CSA headers) is searched too.
+
+- AI tab → ➕ nnU-Net opens an "Add an nnU-Net model" window: pick the trained folder (or the folder above it, or a fold folder); ORCA-MI reads the dataset, configurations, inputs, labels, folds and checkpoints, and you set the name, a nickname (name of the segmentations it makes), the modality, the folds, the checkpoint and GPU / CPU. Script / Python: `nnadd`.
 
 ## 0.2.6 — 2026-12-07
 

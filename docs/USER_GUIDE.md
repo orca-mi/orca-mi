@@ -2588,6 +2588,20 @@ take it out), then run them. Hover over a model (or right-click it) for its shor
 (**➕ nnU-Net, ➕ image→image, ➕ command**, duplicate, delete) are in the folded section **🛠 Adding your own models**
 (Simple and Expert mode).
 
+**➕ nnU-Net: add a model you trained** opens a window in four steps:
+1. **Model folder**: 📂 Browse… to the trained folder (the one with `fold_0`, `fold_1` … each holding
+   `checkpoint_final.pth`), or to the folder above it (e.g. `nnUNet_results\Dataset123_Liver`, with several trained
+   configurations), or even a fold folder.
+2. **What was found**: the dataset, the trained configuration (a list when there are several, e.g. 3d_fullres and 2d),
+   the inputs (channels of dataset.json) and the labels.
+3. **How it appears**: the **Name** in the AI tab (proposed from the dataset), a **Nickname** = name of the segmentations
+   it makes, the **Modality** (proposed from the inputs; used by the AI tab's Modality filter) and a description.
+4. **How it runs**: the **folds** (only those with a checkpoint; one = fastest), the **checkpoint** (final / best /
+   latest, those present) and **GPU or CPU**.
+**➕ Add to the AI tab** adds and selects it (the button says what is still missing). Speed, engine and the Python
+environment are set in the AI tab as for every model; *set an empty model up by hand* gives the old empty preset.
+Script: `nnadd folder=…|name=|nick=|modality=|folds=0,1|ckpt=|device=|add=1`.
+
 The AI tab lists the models as the author's folders (category → task → models); *only models on this PC* hides
 those not downloaded. Tick several models (or *tick all* of a task, e.g. the five low-dose CT sets) and press
 **▶ Run the ticked models on the active image**: they run one after the other, a model already run on the image is
