@@ -4,6 +4,8 @@
 
 - Fixed: ORCA-MI did not open on some laptops with Intel graphics (e.g. Iris Xe, UHD 620): Intel's Vulkan driver crashed at start. On Windows ORCA-MI now draws with DirectX 12 by default (View → Graphics… can still choose Vulkan or OpenGL).
 - If a start ever ends inside the graphics driver, the next start uses OpenGL by itself and keeps it; if the window cannot be opened at all, ORCA-MI starts again with OpenGL instead of closing without a message.
+- AI segment and AI image enhancement tabs: **Install / repair AI environment** and **Check AI setup** on top, with whether Python was found.
+- The slice position bar no longer hides under the fusion / segmentation sliders of a view; turn it on or off from the view's right-click menu (or Image tab → Display).
 
 ## 0.2.7 — 2026-12-11
 
