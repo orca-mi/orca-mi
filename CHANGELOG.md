@@ -8,6 +8,8 @@
 - The slice position bar no longer hides under the fusion / segmentation sliders of a view; turn it on or off from the view's right-click menu (or Image tab → Display).
 - Fixed on Intel graphics (e.g. Iris Xe): a view could show the whole slice as segmented or in the wrong colours (Intel's DirectX 12 driver drew the segmentation from the wrong picture). On Intel graphics ORCA-MI now draws with OpenGL by default (View → Graphics… can change it).
 - Fixed: with OpenGL, the 3D view of a volume with more than 256 slices closed ORCA-MI; it now uses the full 3D size the graphics card allows and shrinks the volume only when needed.
+- Segment tab, Threshold → label and Double threshold: "only inside a 3D box" is now near the top of each section. The box is shown on every view of the study (also the CT under a fused SPECT / PET), in a colour that stands out on the view's colormap, with handles: drag its edges to make it bigger or smaller; dashed on slices outside the box.
+- Threshold → label with Live on: ✔ Keep / ✖ Cancel now sit right under the from / to values, with Keep in the accent colour and the preview's voxels / mL and label. A banner on the views offers the same buttons, and Enter keeps / Esc cancels.
 
 ## 0.2.7 — 2026-12-11
 
