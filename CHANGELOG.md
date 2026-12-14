@@ -7,6 +7,7 @@
 - AI segment and AI image enhancement tabs: **Install / repair AI environment** and **Check AI setup** on top, with whether Python was found.
 - The slice position bar no longer hides under the fusion / segmentation sliders of a view; turn it on or off from the view's right-click menu (or Image tab → Display).
 - Fixed on Intel graphics (e.g. Iris Xe): a view could show the whole slice as segmented or in the wrong colours (Intel's DirectX 12 driver drew the segmentation from the wrong picture). On Intel graphics ORCA-MI now draws with OpenGL by default (View → Graphics… can change it).
+- Fixed: with OpenGL, the 3D view of a volume with more than 256 slices closed ORCA-MI; it now uses the full 3D size the graphics card allows and shrinks the volume only when needed.
 
 ## 0.2.7 — 2026-12-11
 
