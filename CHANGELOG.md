@@ -6,6 +6,7 @@
 - If a start ever ends inside the graphics driver, the next start uses OpenGL by itself and keeps it; if the window cannot be opened at all, ORCA-MI starts again with OpenGL instead of closing without a message.
 - AI segment and AI image enhancement tabs: **Install / repair AI environment** and **Check AI setup** on top, with whether Python was found.
 - The slice position bar no longer hides under the fusion / segmentation sliders of a view; turn it on or off from the view's right-click menu (or Image tab → Display).
+- Fixed on Intel graphics (e.g. Iris Xe): a view could show the whole slice as segmented or in the wrong colours (Intel's DirectX 12 driver drew the segmentation from the wrong picture). On Intel graphics ORCA-MI now draws with OpenGL by default (View → Graphics… can change it).
 
 ## 0.2.7 — 2026-12-11
 
