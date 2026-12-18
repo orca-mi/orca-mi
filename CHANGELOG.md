@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.9 — 2026-12-18
+
+- Image tab → **🏷 Values on the views**: write DICOM header values on the views — fixed ones such as kVp or the reconstruction kernel, and per-slice ones such as the tube current, which change as you scroll. Search any header element by name or tag, or use the quick buttons. The CT dose tab's per-slice metrics can be shown too (water-equivalent and effective diameter, CTDIvol, SSDE, mA, mAs …). Choices are kept per modality; axial views by default (coronal / sagittal optional, showing the value at the crosshair's slice), bottom left or bottom right.
+- CT dose tab: **📌 Show on the axial views…** puts Dw, CTDIvol, SSDE and the tube current of each slice on the axial views.
+- Lesion tracking: **🔍 Why?** explains each match — the cost terms of the best candidates, the runner-up and margin, a confidence level, and why a lesion is new or gone; the expected place is marked on the views and the explanation is in the matching CSV / report.
+
 ## 0.2.8 — 2026-12-14
 
 - Fixed: ORCA-MI did not open on some laptops with Intel graphics (e.g. Iris Xe, UHD 620): Intel's Vulkan driver crashed at start. On Windows ORCA-MI now draws with DirectX 12 by default (View → Graphics… can still choose Vulkan or OpenGL).

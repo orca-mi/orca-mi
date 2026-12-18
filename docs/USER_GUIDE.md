@@ -445,6 +445,15 @@ Image tab → **Display** → *Corner text & orientation labels* (on/off for all
 Make the text larger before a screen capture for a slide or a figure. (*📷 Save screenshot* saves the image itself,
 without the text.) Script / Python: `viewtext corner=20|orient=30|topright=1|trsize=18|bold=1|bg=1`.
 
+**🏷 Values on the views** (Image tab): DICOM header values written above the slice number of the views. Fixed values
+(kVp, reconstruction kernel) and per-slice values (tube current, exposure) — a per-slice value changes as you scroll.
+Search any header element by name or tag (marked *per slice* when it differs between slices) or use the quick buttons;
+for CT, the CT dose tab's per-slice metrics can be added too (Dw and effective diameter after *Patient size*, CTDIvol,
+SSDE, mA, mAs …; CT dose tab → *📌 Show on the axial views…* adds the usual ones). Choices are kept per modality (tick
+*all* to show one on every image); axial views by default, coronal / sagittal show the value of the crosshair's axial
+slice; bottom left or bottom right. Images without DICOM headers (NIfTI) show only the CT dose metrics. Script
+`viewvalues add=(0018,1151)|label=mA` · `viewvalues ctdose=1` · `viewvalues clear=1`.
+
 ### ◐ Window / level menu
 
 The toolbar's **W/L** menu (Display group), a **right-click on the W/L mouse tool** (◐ in the Navigate group) and the
@@ -2152,6 +2161,8 @@ TLG, SLD, nadir, RECIST, PERCIST), the lesions of each time point, and curves ov
 number of lesions, SLD).
 
 **🆕 New and disappeared lesions** (under the lesion table, for every pair of time points — baseline → FU1, FU1 → FU2 …): the lesions **new** at the later time point (no link from the earlier one) and those that **disappeared** (seen at the earlier time point, no link to the later one) are listed as chips; click one to show it, right-click to **✔ confirm** it (new lesion / disappeared, treated). *Mark as new at …* / *Mark as disappeared at …* mark any lesion, also a linked one: its link between these two time points is removed and it is not suggested again (the approval of the linking is withdrawn, approve again). So a lesion can appear at FU2 and disappear at FU3. Script: `lesionmark new|gone <pair> <lesion> [off]` (pair 0 = baseline → FU1; lesion = 0-based index at the later (new) or earlier (gone) time point).
+
+**🔍 Why? Matching explained** (under *New and disappeared lesions*): every lesion of a pair of time points with a coloured dot (confidence high / medium / low) and its reason: linked or suggested (with the closest rival and the margin), **gone / new** because the closest lesion is beyond the distance limit, because its closest lesion went to a closer pair, or because you marked it. Click a lesion for its candidates (distance after the registration or the anatomy mapping, organ penalty, cost, volume and SUVpeak ratios — the ratios are shown only, they are not in the cost) and a **✚** on the later image's views where the lesion was expected, dashed to its partner. The confidence of a link is the mean of its closeness (1 − cost / limit) and its margin over the best rival (half the limit or more = 1); of a new / gone lesion, how far beyond the limit the closest candidate lies. Tick *only low / medium confidence* to check the doubtful ones first. The same explanation, reason and confidence are columns of the matching table in the CSV and the report. Script: `lesionwhy [pair=<k>]|[lesion=B3]|[select=1]`.
 
 **🦴 Organ-guided tracking** (Tracking at the top of the tab): the links are suggested from the anatomy of each time point,
 not from a registration. Load the vertebrae map (`<CT>--VerSegBasel--yzdnn.nii.gz`) and / or the 22-organ map
